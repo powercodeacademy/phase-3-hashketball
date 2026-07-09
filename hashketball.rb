@@ -127,3 +127,51 @@ def game_hash
 end
 
 # Write code here
+def all_players
+  game_hash[:home][:players] + game_hash[:away][:players]
+end
+
+def num_points_scored(player_name)
+  player = all_players.find { |player| player[:player_name] == player_name }
+  player[:points]
+end
+
+def shoe_size(player_name)
+  player = all_players.find { |player| player[:player_name] == player_name }
+  player[:shoe]
+end
+
+def player_stats(player_name)
+  all_players.find { |player| player[:player_name] == player_name }
+end
+
+def team_colors(team_name)
+  if game_hash[:home][:team_name] == team_name
+    game_hash[:home][:colors]
+  else
+    game_hash[:away][:colors]
+  end
+end
+
+def team_names
+  [
+    game_hash[:home][:team_name],
+    game_hash[:away][:team_name],
+  ]
+end
+
+def player_numbers(team_name)
+  team = if game_hash[:home][:team_name] == team_name
+           game_hash[:home]
+         else
+           game_hash[:away]
+         end
+
+  team[:players].map { |player| player[:number] }
+end
+
+def big_shoe_rebounds
+  biggest_shoe_player = all_players.max_by { |player| player[:shoe] }
+
+  biggest_shoe_player[:rebounds]
+end
